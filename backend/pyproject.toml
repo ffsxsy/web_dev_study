@@ -1,0 +1,20 @@
+[project]
+name = "router-web-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi",
+    "passlib[bcrypt]",
+    "pydantic",
+    "pydantic-settings",
+    "python-jose[cryptography]",
+    "sqlalchemy",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.9",
+]

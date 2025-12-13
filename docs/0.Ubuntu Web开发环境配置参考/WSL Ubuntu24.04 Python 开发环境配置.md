@@ -62,9 +62,21 @@ cd myproject
 # 安装特定 Python 版本
 uv python install 3.14
 
-# 列出已安装的 Python 版本
+# 列出可用的 Python 版本（包括已安装和可下载的）
 uv python list
+
+# 固定项目使用的 Python 版本（创建.python-version文件）
+uv python pin 3.14
+
+# 验证项目使用的 Python 版本
+uv run python --version
 ```
+
+**Python版本管理说明**：
+- **`uv python install`**：下载并安装指定版本的Python
+- **`uv python list`**：列出所有可用的Python版本（包括已安装和可下载的）
+- **`uv python pin`**：固定项目使用的Python版本，创建`.python-version`文件
+- **固定版本后**：执行`uv sync`或`uv run`时会自动使用固定的Python版本
 
 ### 3.3 创建项目并指定 Python 版本
 
@@ -83,16 +95,31 @@ uv init --python 3.12 myproject
 uv add requests
 uv add "numpy>=1.26"
 
-# 添加开发依赖
+# 添加开发依赖（方式一：使用--dev，传统方式）
 uv add --dev pytest
 uv add --dev ruff
+
+# 添加开发依赖（方式二：使用dependency-groups，uv 0.9+推荐）
+# 在pyproject.toml中配置：
+# [dependency-groups]
+# dev = ["pytest", "ruff"]
+# 然后执行：
+uv sync --group dev
 
 # 同步依赖（创建虚拟环境并安装所有依赖）
 uv sync
 
+# 同步并安装开发依赖组
+uv sync --group dev
+
 # 移除依赖
 uv remove requests
 ```
+
+**dependency-groups说明**（uv 0.9+）：
+- **优势**：比`--dev`更灵活，可以定义多个依赖组（如dev、test、docs等）
+- **使用**：在`pyproject.toml`中定义依赖组，使用`uv sync --group <group-name>`安装
+- **运行**：使用`uv run --group <group-name> <command>`运行命令时包含依赖组
 
 ### 3.5 运行脚本和命令
 
