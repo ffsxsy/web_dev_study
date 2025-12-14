@@ -37,10 +37,10 @@ service.interceptors.response.use(
   (response: AxiosResponse<ApiResponse>) => {
     // 如果响应数据格式为 { data: ... }，直接返回data
     if (response.data && 'data' in response.data) {
-      return response.data.data
+      return response as unknown as AxiosResponse<ApiResponse>
     }
     // 否则返回整个响应数据
-    return response.data
+    return response
   },
   (error: AxiosError<ApiErrorResponse>) => {
     // 处理错误响应

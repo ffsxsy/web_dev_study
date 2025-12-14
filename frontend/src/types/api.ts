@@ -6,7 +6,7 @@
 /**
  * API成功响应格式
  */
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   data: T
 }
 
@@ -16,7 +16,7 @@ export interface ApiResponse<T = any> {
 export interface ApiErrorResponse {
   error_code: string
   message: string
-  details?: any
+  details?: unknown
 }
 
 /**
@@ -41,8 +41,8 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 export interface RequestConfig {
   url: string
   method?: HttpMethod
-  data?: any
-  params?: Record<string, any>
+  data?: unknown
+  params?: Record<string, unknown>
   headers?: Record<string, string>
 }
 
