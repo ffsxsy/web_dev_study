@@ -6,12 +6,17 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
+from app.core.logging_config import get_logger, setup_logging
 from app.core.exceptions import (
     general_exception_handler,
     http_exception_handler,
     validation_exception_handler,
 )
 from app.api.v1 import api_router
+
+# 配置日志系统
+setup_logging()
+logger = get_logger(__name__)
 
 # 创建FastAPI应用实例
 app = FastAPI(
@@ -40,12 +45,30 @@ app.add_exception_handler(Exception, general_exception_handler)
 app.include_router(api_router)
 
 
+@app.on_event("startup")
+async def startup_event():
+    """应用启动事件"""
+    logger.info(
+        "应用启动",
+        environment=settings.ENVIRONMENT,
+        debug=settings.DEBUG,
+        log_level=settings.LOG_LEVEL,
+    )
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    """应用关闭事件"""
+    logger.info("应用关闭")
+
+
 @app.get("/")
 async def root():
     """根路径，返回API信息"""
     return {
         "message": "路由器Web管理系统 API",
         "version": "0.1.0",
+        "environment": settings.ENVIRONMENT,
         "docs": "/docs" if settings.DEBUG else "disabled",
     }
 
@@ -53,5 +76,8 @@ async def root():
 @app.get("/health")
 async def health_check():
     """健康检查端点"""
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "environment": settings.ENVIRONMENT,
+    }
 
